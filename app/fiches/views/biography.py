@@ -84,12 +84,13 @@ def get_bio_form_def(bioForm):
             {
                 "title": None,
                 "fields": (
-                    {"name": "religion"},
+                    {"name": "gender"},
+                    {"name": "nationality"},
                     {
                         "name": "origin",
                         "tooltip_id": "ctxt-help-bio-origin",
                     },
-                    {"name": "nationality"},
+                    {"name": "religion"},
                     {
                         "name": "activity_places",
                         "tooltip_id": "ctxt-help-bio-activity-places",
