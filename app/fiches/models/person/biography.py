@@ -90,6 +90,9 @@ class Biography(models.Model):
     death_date_f = models.CharField(max_length=15, blank=True)
     death_date_approx = models.BooleanField(_("Date de décès approximative"), default=False)
 
+    # Unknown historical values stay NULL; editors must choose H/F on save.
+    gender = models.CharField(_("Genre"), max_length=1, choices=[("H", "H"), ("F", "F")], null=True)
+
     religion = models.ForeignKey(
         Religion, verbose_name=_("Confession"), blank=True, null=True, on_delete=models.SET_NULL
     )
