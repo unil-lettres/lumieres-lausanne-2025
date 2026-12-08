@@ -9,6 +9,17 @@ tests, and user/developer documentation. Internal operational documentation,
 environment inventories, incident reports, deployment runbooks, and project
 handoff notes are maintained outside the public repository.
 
+## Branches and accepted release
+
+Use `dev` for current development. `master` and the immutable tag
+`v2026.12.08` identify the accepted release containing the citation whitespace
+fix, biography field ordering and Django 5.2.20. The release was qualified on
+staging before production acceptance. Deployment uses a separately verified
+image; a source push is not production acceptance.
+
+Preserve local database/media volumes and private settings when updating this
+checkout. The archived Xavier experiment is not the current development base.
+
 ## Local development
 
 Requirements:
