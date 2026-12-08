@@ -12,9 +12,37 @@
 
 import pytest
 from django.urls import reverse
-
-from fiches.models.person.biography import Biography, Religion
+from fiches.models.person.biography import Biography, Nationality, Religion
 from fiches.models.person.person import Person
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("has_nationality,has_religion", [(True, True), (True, False), (False, True), (False, False)])
+def test_biography_display_matches_editorial_field_order_without_exposing_gender(
+    client, has_nationality, has_religion
+):
+    person = Person.objects.create(name="Biographie, Ordre")
+    nationality = Nationality.objects.create(name="Suisse") if has_nationality else None
+    religion = Religion.objects.create(name="Protestante") if has_religion else None
+    bio = Biography.objects.create(
+        person=person, valid=True, nationality=nationality, religion=religion, origin="Lausanne", gender="F"
+    )
+
+    response = client.get(reverse("biography-display", args=[person.pk]))
+
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert ("Nationalité" in html) == has_nationality
+    assert ("Confession" in html) == has_religion
+    if has_nationality:
+        assert html.index("Nationalité") < html.index("Lieu d&#x27;origine")
+        assert "Suisse" in html
+    if has_religion:
+        assert html.index("Lieu d&#x27;origine") < html.index("Confession")
+        assert "Protestante" in html
+    assert '<div class="field_label">Genre</div>' not in html
+    bio.refresh_from_db()
+    assert (bio.nationality, bio.religion, bio.origin, bio.gender) == (nationality, religion, "Lausanne", "F")
 
 
 @pytest.mark.django_db
