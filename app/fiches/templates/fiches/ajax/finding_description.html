@@ -78,13 +78,11 @@
 	 <div class="cite-as">
 		 <h3 class="ia">Citer comme</h3>
 		 <p style="text-align: left;">
-			 {{ finding.author.get_full_name }}
-			 {% if finding.author2 %} et {{ finding.author2.get_full_name }}{% endif %},
+			 {{ finding.author.get_full_name }}{% if finding.author2 %} et {{ finding.author2.get_full_name }}{% endif %},
 			 &laquo;&nbsp;{{ finding.title }}&nbsp;&raquo;,
 			 <em>Trouvailles Lumières.Lausanne</em>, n° {{ finding.id }},
 			 {{ finding.created_on|date:"F Y" }},
-			 url:&nbsp;{% if request.is_secure %}https://{% else %}http://{% endif %}
-			 {{ request.get_host }}{% url 'finding-display' finding.id %}
+			 url:&nbsp;{% if request.is_secure %}https://{% else %}http://{% endif %}{{ request.get_host }}{% url 'finding-display' finding.id %}
 		 </p>
 	 </div>
  </div>

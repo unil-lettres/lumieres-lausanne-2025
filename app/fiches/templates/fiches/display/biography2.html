@@ -213,15 +213,15 @@
 
     {% comment %}
     =======================================
-    == Religion, origine, nationalité, formation
+    == Nationalité, origine, religion, formation
     =======================================
     {% endcomment %}
     {% if bio.religion or bio.origin|has_display_value or bio.nationality or bio.activity_places|has_display_value %}
     <div class="field_group">
-        {% if bio.religion %}
+        {% if bio.nationality %}
         <div class="field_wrap">
-            <div class="field_label">{{ bio|field_verbose_name:"religion" }}</div>
-            <div class="field_value">{{ bio.religion|default:"" }}</div>
+            <div class="field_label">Nationalité</div>
+            <div class="field_value">{{ bio.nationality|default:"" }}</div>
             <div class="fixclear"></div>
         </div>
         {% endif %}
@@ -232,10 +232,10 @@
             <div class="fixclear"></div>
         </div>
         {% endif %}
-        {% if bio.nationality %}
+        {% if bio.religion %}
         <div class="field_wrap">
-            <div class="field_label">Nationalité</div>
-            <div class="field_value">{{ bio.nationality|default:"" }}</div>
+            <div class="field_label">{{ bio|field_verbose_name:"religion" }}</div>
+            <div class="field_value">{{ bio.religion|default:"" }}</div>
             <div class="fixclear"></div>
         </div>
         {% endif %}
